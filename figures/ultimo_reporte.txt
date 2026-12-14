@@ -5,10 +5,10 @@ Descargando datos 2014-hoy (Yahoo Finance)...
 L(n) [días]: [1319, 1402, 1439, 1450]
 L_inf teórico: 1458.3 días
 L(n): [1319, 1402, 1439, 1450]
-Hoy: d+962  t_hoy=0.6634
+Hoy: d+969  t_hoy=0.6683
 
 Ajustando φ y A(n) por mínimos cuadrados alternados...
-A(n) estimados (ALS): [np.float64(4.7397), np.float64(3.068), np.float64(1.9905), np.float64(0.4149)]
+A(n) estimados (ALS): [np.float64(4.7456), np.float64(3.0715), np.float64(1.9935), np.float64(0.4122)]
 
 Validación out-of-sample: train={1,2} → predice ciclo 3 completo...
   RMSE forma — modelo φ̂        : 0.2447  (r=0.6805)
@@ -16,9 +16,9 @@ Validación out-of-sample: train={1,2} → predice ciclo 3 completo...
   RMSE forma — ciclo 2016 crudo: 0.3114
 
 Decaimiento A(n) (train n=1,2,3) — escenarios:
-  Power law   → A(4): 1.7402
-  Exponencial → A(4): 1.2885
-  A(4) estimado de los datos observados (ALS): 0.4149
+  Power law   → A(4): 1.7425
+  Exponencial → A(4): 1.2903
+  A(4) estimado de los datos observados (ALS): 0.4122
 
 Bootstrap por bloques (N=1000)...
 
@@ -27,17 +27,17 @@ Bootstrap por bloques (N=1000)...
   Estimación: bins + spline GCV + mínimos cuadrados alternados
 ================================================================
 
-  Hoy               : d+962 (2026-12-07)
-  Precio actual     : $    47,439
+  Hoy               : d+969 (2026-12-14)
+  Precio actual     : $    45,689
   Precio en el pico : $   124,753
-  Caída desde pico  :   -62.0%
+  Caída desde pico  :   -63.4%
 
   ── COMPARACIÓN DE MODELOS ──
   Modelo                            Día  Fecha             Precio    Caída
   --------------------------------------------------------------------
-  Simple (promedio histórico)    d+1008  2027-01-22    $   25,652   -45.9%
-  Avanzado (A4=0.41)              d+962  2026-12-07    $   47,439    +0.0%
-  Banda 80% del fondo (bootstrap): $47,169 – $47,439
+  Simple (promedio histórico)    d+1008  2027-01-22    $   25,652   -43.9%
+  Avanzado (A4=0.41)              d+969  2026-12-14    $   45,689    +0.0%
+  Banda 80% del fondo (bootstrap): $45,642 – $45,689
 
   ── VALIDACIÓN (out-of-sample ciclo 3, amplitud ajustada) ──
   Modelo φ̂          : RMSE=0.2447  MAE=0.1829  R²=0.4208  r=0.6805
@@ -45,11 +45,11 @@ Bootstrap por bloques (N=1000)...
   RMSE ciclo 2016   : 0.3114
 
   ── HIPÓTESIS ASINTÓTICA (extrapolación con 3 puntos) ──
-  A(n) estimados  : [np.float64(4.74), np.float64(3.068), np.float64(1.991), np.float64(0.415)]
-  A(4) escenarios : pow=1.7402, exp=1.2885  |  datos=0.4149
+  A(n) estimados  : [np.float64(4.746), np.float64(3.072), np.float64(1.993), np.float64(0.412)]
+  A(4) escenarios : pow=1.7425, exp=1.2903  |  datos=0.4122
   L(n): [1319, 1402, 1439, 1450]
-  Área A(n)·L(n): [np.float64(6252.0), np.float64(4301.0), np.float64(2864.0), np.float64(602.0)]
+  Área A(n)·L(n): [np.float64(6259.0), np.float64(4306.0), np.float64(2869.0), np.float64(598.0)]
   Escenario exp: área cae al 1% en ciclo ~12.9
   Escenario pow: decae lento, nunca llega a 0
 
-Gráfico guardado: figures/bitcoin_modelo_avanzado_20261207_1746.png (+ figures/modelo_avanzado_latest.png)
+Gráfico guardado: figures/bitcoin_modelo_avanzado_20261214_2345.png (+ figures/modelo_avanzado_latest.png)
